@@ -1,0 +1,2 @@
+substr, strjoin, strtrim, itoa,
+strmapi, striteri, all list funcs
