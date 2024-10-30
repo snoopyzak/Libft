@@ -17,14 +17,14 @@
 
 */
 
-int ft_strchr(char c, char charset)
+static int ft_strchr(char c, char charset)
 {
     if (c == charset)
         return (1);
     return (0);
 }
 
-int count_words(const char *string, char charset)
+static int count_words(const char *string, char charset)
 {
     int count = 0;
     int i = 0;
@@ -41,7 +41,7 @@ int count_words(const char *string, char charset)
     return (count);
 }
 
-char    *substring(const char *str, int first, int last)
+static char    *substring(const char *str, int first, int last)
 {
 
     int     i;
@@ -58,7 +58,7 @@ char    *substring(const char *str, int first, int last)
 
 }
 
-void free_strings(char **strs, int k)
+static void free_strings(char **strs, int k)
 {
     for (int i = 0; i < k; i++)
         free(strs[i]);
