@@ -17,7 +17,7 @@
 
 */
 
-static int ft_strchr(char c, char charset)
+static int ifchar(char c, char charset)
 {
     if (c == charset)
         return (1);
@@ -31,11 +31,11 @@ static int count_words(const char *string, char charset)
 
     while (string[i] != 0)
     {
-        while (string[i] && ft_strchr(string[i], charset))
+        while (string[i] && ifchar(string[i], charset))
             i++;
-        if (string[i] && !ft_strchr(string[i], charset))
+        if (string[i] && !ifchar(string[i], charset))
             count++;
-        while (string[i] && !ft_strchr(string[i], charset))
+        while (string[i] && !ifchar(string[i], charset))
             i++;
     }
     return (count);
@@ -80,10 +80,10 @@ char    **ft_split(const char *s, char c)
     k = 0;
     while (k < count_words(s, c))
     {
-        while (s[i] && ft_strchr(s[i], c))
+        while (s[i] && ifchar(s[i], c))
             i++;
         l = i;
-        while (s[l] && !ft_strchr(s[l], c))
+        while (s[l] && !ifchar(s[l], c))
             l++;
         strs[k] = substring(s, i, l);
         if (strs[k] == NULL)
