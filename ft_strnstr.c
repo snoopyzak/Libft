@@ -1,33 +1,27 @@
 #include "libft.h"
 
-char	*ft_strnstr(char *big, char *little, size_t len)
+char	*ft_strnstr(const char *big, const char *little, size_t len)
 {
 	size_t	i;
 	size_t	j;
 
+	if (!big && !len)
+		return (0);
 	i = 0;
-	while (big[i] != 0 && i < len)
+	if (!little || little == big)
+		return ((char *)big);
+	while (big[i] != 0)
 	{
 		j = 0;
-		if (big[i] == little[j])
+		while (big[i+j] == little[j] && (i+j) < len)
 		{
-			while (big[i+j] == little[j])
-				j++;
-			if (little[j] == 0)
-				return (&big[(unsigned int)i]);
-			i += j;
+			if (big[i+j] == 0 && little[j] == 0)
+				return ((char *)&big[i]);
+			j++;
 		}
-		else
-			i++;
+		if (little[j] == 0)
+			return ((char *)(big + i));
+		i++;
 	}
-	return (big);
-}
-
-#include <stdio.h>
-int	main()
-{
-	char b[] = "this is my string";
-	char l[] = "my";
-
-	printf("%s", ft_strnstr(b, l, 9));
+	return (0);
 }
