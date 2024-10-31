@@ -4,8 +4,10 @@ char	*ft_strmapi(const char *s, char (*f)(unsigned int, char))
 {
 	char			*mapped;
 	unsigned int	i;
-	int				len;
+	unsigned int	len;
 
+	if (!s)
+		return (NULL);
 	i = 0;
 	len = ft_strlen(s);
 	mapped = (char	*)malloc(sizeof(char) * (len + 1));

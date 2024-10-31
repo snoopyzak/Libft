@@ -8,6 +8,12 @@ char	*ft_strjoin(const char *s1, const char *s2)
 	int		s1_len;
 	int		s2_len;
 
+	if (!s1 && s2)
+		return (ft_strdup(s2));
+	if (!s2 && s1)
+		return (ft_strdup(s1));
+	if (!s1 && !s2)
+		return ("");
 	s1_len = ft_strlen(s1);
 	s2_len = ft_strlen(s2);
 	result = (char	*)malloc(sizeof(char) * (s1_len+s2_len + 1));
