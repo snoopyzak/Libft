@@ -6,6 +6,7 @@ void    *ft_memmove(void *dst, const void *src, size_t len)
 	unsigned char	*tmpsrc;
 	size_t				i;
 
+	i = 0;
 	if (!dst && !src)
 		return (NULL);
 	tmpdst = (unsigned char	*)dst;
