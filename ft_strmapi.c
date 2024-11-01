@@ -10,7 +10,7 @@ char	*ft_strmapi(const char *s, char (*f)(unsigned int, char))
 		return (NULL);
 	i = 0;
 	len = ft_strlen(s);
-	mapped = (char	*)malloc(sizeof(char) * (len + 1));
+	mapped = (char *)malloc(sizeof(char) * (len + 1));
 	if (!mapped)
 		return (NULL);
 	while (i < len)

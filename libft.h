@@ -11,7 +11,7 @@ typedef struct s_list
 {
 	void			*content;
 	struct s_list	*next;
-} t_list;
+}	t_list;
 
 // first page
 int		ft_atoi(const char *str);
