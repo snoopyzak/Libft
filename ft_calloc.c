@@ -1,12 +1,14 @@
 #include "libft.h"
 
-void	*ft_calloc(size_t nelem, size_t elsize)
+void	*ft_calloc(size_t nelem, size_t size)
 {
 	void	*arr;
 
-	arr = (void *)malloc(nelem * elsize);
+	if (size != 0 && nelem > SIZE_MAX / size)
+		return (NULL);
+	arr = (void *)malloc(nelem * size);
 	if (arr == NULL)
 		return (NULL);
-	ft_bzero(arr, (nelem * elsize));
+	ft_bzero(arr, (nelem * size));
 	return (arr);
 }
