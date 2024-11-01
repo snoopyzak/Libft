@@ -24,8 +24,12 @@ void    *ft_memmove(void *dst, const void *src, size_t len)
      */
     else
     {
-        while (i++ < len)
-            tmpdst[i] = tmpsrc[i];
+        while (i < len)
+	{
+		tmpdst[i] = tmpsrc[i];
+		i++;
+	}
+	
     }
     return (dst);
 }
