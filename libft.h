@@ -36,7 +36,7 @@ void	ft_bzero(void *s, size_t n);
 char	*ft_strrchr(const char *s, int c);
 void	*ft_memchr(const void *s, int c, size_t n);
 int		ft_memcmp(const void *s1, const void *s2, size_t n);
-void	*ft_calloc(size_t nelem, size_t elsize);
+void	*ft_calloc(size_t nelem, size_t size);
 // additional
 char	**ft_split(const char *s, char c);
 void	ft_putchar_fd(char c, int fd);
