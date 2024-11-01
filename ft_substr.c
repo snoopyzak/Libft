@@ -13,7 +13,7 @@ char	*ft_substr(const char *s, unsigned int start, size_t len)
 		return (ft_strdup(""));
 	if (start + len > slen)
 		len = slen - start;
-	subs = (char	*)malloc(sizeof(char) * (len + 1));
+	subs = (char *)malloc(sizeof(char) * (len + 1));
 	if (!subs)
 		return (NULL);
 	i = 0;
