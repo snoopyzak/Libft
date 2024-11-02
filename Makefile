@@ -16,7 +16,6 @@ SRCb		= 	ft_lstnew.c ft_lstadd_front.c \
 			ft_lstmap.c
 OBJ		= $(SRC:.c=.o)
 OBJb		= $(SRCb:.c=.o)
-HEAD	= .
 NAME	= libft.a
 RM		= rm -f
 AR		= ar -rcs
@@ -34,7 +33,7 @@ bonus	: $(NAME) $(OBJb)
 	$(AR) $(NAME) $(OBJb)
 
 %.o	: %.c
-	$(CC) $(CFLAGS) -c -I $(HEAD) $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean	:
 	$(RM) $(OBJ) $(OBJb)
