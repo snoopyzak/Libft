@@ -21,7 +21,7 @@ RM		= rm -f
 AR		= ar -rcs
 CC		= cc
 CFLAGS	= -Wall -Wextra -Werror
-fafas
+
 #Rules
 
 all		: $(NAME)
