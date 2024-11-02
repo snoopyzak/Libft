@@ -74,7 +74,6 @@ char	**ft_split(const char *s, char c)
 	if (strs == NULL)
 		return (NULL);
 	i = 0;
-	l = 0;
 	k = 0;
 	while (k < count_words(s, c))
 	{
@@ -85,10 +84,7 @@ char	**ft_split(const char *s, char c)
 			l++;
 		strs[k] = substring(s, i, l);
 		if (strs[k] == NULL)
-		{
-			free_strings(strs, k);
-			return (NULL);
-		}
+			return (free_strings(strs, k), NULL);
 		k++;
 		i = l;
 	}
