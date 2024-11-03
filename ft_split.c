@@ -91,27 +91,3 @@ char	**ft_split(const char *s, char c)
 	strs[k] = NULL;
 	return (strs);
 }
-/*#include <stdio.h>
-int main(void)
-{
-	int i = 0;
-	char str[] = "hi,this ,is, a,test,strin,count,me,xd,";
-	char **result;
-	result = ft_split(str, ',');
-	if (result == NULL)
-	{
-
-		printf("allocation for the resulting strings in main was incorrect xd.");
-		return 1;
-
-	}
-	while (i < count_words(str, ',')) {
-
-		printf("%s\n", result[i]);
-		free(result[i]);
-		i++;
-
-	}
-	free(result);
-	return 0;
-}*/
