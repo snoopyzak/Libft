@@ -16,6 +16,8 @@ void	ft_putstr_fd(char *str, int fd)
 {
 	int	i;
 
+	if (!str || fd == -1)
+		return ;
 	i = 0;
 	while (str[i])
 	{
