@@ -18,7 +18,7 @@ void	*ft_memcpy(void *dst, const void *src, size_t n)
 	const unsigned char	*tmpsrc;
 	size_t				i;
 
-	if (dst == NULL && src == NULL)
+	if (dst == (void *)0 && src == (void *)0)
 		return (dst);
 	tmpdst = (unsigned char *) dst;
 	tmpsrc = (const unsigned char *) src;
