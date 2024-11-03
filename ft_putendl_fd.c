@@ -16,11 +16,9 @@ void	ft_putendl_fd(char *str, int fd)
 {
 	int	i;
 
-	if (fd == -1)
-		return ;
-	if (!str)
-		return (NULL);
 	i = 0;
+	if (!str)
+		return ;
 	while (str[i])
 	{
 		write(fd, &str[i], 1);

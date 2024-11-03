@@ -24,8 +24,6 @@ static int	count_words(const char *string, char charset)
 	int	count;
 	int	i;
 
-	if (!string)
-		return (0);
 	count = 0;
 	i = 0;
 	while (string[i] != 0)
@@ -45,8 +43,6 @@ static char	*substring(const char *str, int first, int last)
 	int		i;
 	char	*sub;
 
-	if (!str)
-		return (NULL);
 	sub = (char *)malloc(sizeof(char) * (last - first + 1));
 	if (sub == NULL)
 		return (NULL);

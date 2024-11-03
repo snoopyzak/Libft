@@ -16,7 +16,7 @@ void	ft_lstiter(t_list *lst, void (*f)(void *))
 {
 	t_list	*tmp;
 
-	if (!lst || !f)
+	if (lst == NULL || f == NULL)
 		return ;
 	tmp = lst;
 	while (tmp)
