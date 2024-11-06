@@ -70,6 +70,8 @@ char	**ft_split(const char *s, char c)
 	int		k;
 	char	**strs;
 
+	if (!s)
+		return (NULL);
 	strs = (char **)malloc(sizeof(char *) * (count_words(s, c) + 1));
 	if (strs == NULL)
 		return (NULL);
