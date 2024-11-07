@@ -19,9 +19,11 @@ char	*ft_strnstr(const char *big, const char *little, size_t len)
 
 	if (!big && !len)
 		return (0);
-	i = 0;
+	if (!big && len == 0)
+		return (NULL);
 	if (!little || little == big)
 		return ((char *)big);
+	i = 0;
 	while (big[i] != 0)
 	{
 		j = 0;

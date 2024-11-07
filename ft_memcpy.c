@@ -12,21 +12,23 @@
 
 #include "libft.h"
 
-void	*ft_memcpy(void *dst, const void *src, size_t n)
+void	*ft_memcpy(void *dest, const void *src, size_t n)
 {
 	unsigned char		*tmpdst;
 	const unsigned char	*tmpsrc;
 	size_t				i;
 
-	if (dst == (void *)0 && src == (void *)0)
-		return (dst);
-	tmpdst = (unsigned char *) dst;
+	tmpdst = (unsigned char *) dest;
 	tmpsrc = (const unsigned char *) src;
+	if (tmpdst == NULL && tmpsrc == NULL)
+		return (NULL);
+	if (dest == src)
+		return (dest);
 	i = 0;
 	while (i < n)
 	{
 		tmpdst[i] = tmpsrc[i];
 		i++;
 	}
-	return (dst);
+	return (dest);
 }

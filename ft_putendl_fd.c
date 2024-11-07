@@ -12,17 +12,8 @@
 
 #include "libft.h"
 
-void	ft_putendl_fd(char *str, int fd)
+void	ft_putendl_fd(char *c, int fd)
 {
-	int	i;
-
-	i = 0;
-	if (!str)
-		return ;
-	while (str[i])
-	{
-		write(fd, &str[i], 1);
-		i++;
-	}
+	ft_putstr_fd(c, fd);
 	write(fd, "\n", 1);
 }
