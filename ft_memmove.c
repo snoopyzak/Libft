@@ -21,7 +21,7 @@ void	*ft_memmove(void *dest, const void *src, size_t len)
 	i = 0;
 	if (!dest && !src)
 		return (NULL);
-	if (!n || dest == src)
+	if (!len || dest == src)
 		return ((void *)dest);
 	tmpdst = (unsigned char *) dest;
 	tmpsrc = (unsigned char *) src;

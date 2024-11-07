@@ -65,9 +65,7 @@ static void	free_strings(char **strs, int k)
 
 char	**ft_split(const char *s, char c)
 {
-	int		i;
-	int		l;
-	int		k;
+	int		i[3];
 	char	**strs;
 
 	if (!s)
@@ -75,21 +73,21 @@ char	**ft_split(const char *s, char c)
 	strs = (char **)malloc(sizeof(char *) * (count_words(s, c) + 1));
 	if (strs == NULL)
 		return (NULL);
-	i = 0;
-	k = 0;
-	while (k < count_words(s, c))
+	i[0] = 0;
+	i[2] = 0;
+	while (i[2] < count_words(s, c))
 	{
-		while (s[i] && ifchar(s[i], c))
-			i++;
-		l = i;
-		while (s[l] && !ifchar(s[l], c))
-			l++;
-		strs[k] = substring(s, i, l);
-		if (strs[k] == NULL)
-			return (free_strings(strs, k), NULL);
-		k++;
-		i = l;
+		while (s[i[0]] && ifchar(s[i[0]], c))
+			i[0]++;
+		i[1] = i[0];
+		while (s[i[1]] && !ifchar(s[i[1]], c))
+			i[1]++;
+		strs[i[2]] = substring(s, i[0], i[1]);
+		if (strs[i[2]] == NULL)
+			return (free_strings(strs, i[2]), NULL);
+		i[2]++;
+		i[0] = i[1];
 	}
-	strs[k] = NULL;
+	strs[i[2]] = NULL;
 	return (strs);
 }
