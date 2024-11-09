@@ -24,7 +24,7 @@ static	int	dig_count(int n)
 		count++;
 		n = -n;
 	}
-	while (n > 10)
+	while (n > 9)
 	{
 		count++;
 		n = n / 10;
