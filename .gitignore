@@ -1,3 +1,12 @@
-.vscode
-libftTester
-testing
+# build artifacts
+*.o
+*.a
+*.d
+a.out
+*.dSYM/
+
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
