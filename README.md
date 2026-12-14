@@ -2,6 +2,7 @@
 
 ![Language](https://img.shields.io/badge/language-C-blue)
 ![School](https://img.shields.io/badge/1337-42%20Network-black)
+[![CI](https://github.com/snoopyzak/Libft/actions/workflows/ci.yml/badge.svg)](https://github.com/snoopyzak/Libft/actions/workflows/ci.yml)
 
 My own C standard library, written from scratch. It was the first project of the 42 common core, and I reused it in every C project after it.
 
@@ -27,6 +28,14 @@ make          # builds libft.a
 make bonus    # adds the linked-list functions
 make clean    # removes object files
 make fclean   # removes object files and libft.a
+```
+
+## Tests
+
+`tests/test_libft.c` checks the functions against the C library. It runs under AddressSanitizer and UBSan, so it also catches out-of-bounds reads and undefined behavior. CI runs it on every push.
+
+```bash
+cc -g -fsanitize=address,undefined -I. tests/test_libft.c ft_*.c -o test_libft && ./test_libft
 ```
 
 ## Usage
