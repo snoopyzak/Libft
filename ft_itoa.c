@@ -47,7 +47,7 @@ char	*ft_itoa(int n)
 	if (n > 0)
 		nb = n;
 	else
-		nb = -n;
+		nb = -(unsigned int)n;
 	i = len - 1;
 	while (i >= 0)
 	{

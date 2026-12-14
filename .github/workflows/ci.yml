@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build libft.a (mandatory + bonus)
+        run: make all bonus
+
+      - name: Run tests with AddressSanitizer and UBSan
+        run: |
+          cc -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+             -Wall -Wextra -I. tests/test_libft.c ft_*.c -o test_libft
+          ./test_libft
